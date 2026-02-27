@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>詞語故事互動自學網</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2;
+            --success-color: #28a745;
+            --error-color: #dc3545;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+        }
+
+        body {
+            font-family: "Microsoft JhengHei", "PingFang TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 900px;
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        h1 { color: #2c3e50; margin-bottom: 10px; }
+        .subtitle { color: #7f8c8d; font-style: italic; }
+
+        /* 文章區域 */
+        .story-content {
+            font-size: 1.2rem;
+            text-align: justify;
+            margin-bottom: 40px;
+            padding: 20px;
+            background: #fffdf5;
+            border-left: 5px solid #f1c40f;
+            border-radius: 5px;
+        }
+
+        .blank {
+            display: inline-block;
+            min-width: 80px;
+            border-bottom: 2px solid var(--primary-color);
+            color: var(--primary-color);
+            text-align: center;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin: 0 5px;
+            padding: 0 10px;
+        }
+
+        .blank:hover {
+            background-color: rgba(74, 144, 226, 0.1);
+        }
+
+        /* 詞庫區域 */
+        .word-bank {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f0f7ff;
+            border-radius: 10px;
+        }
+
+        .word-item {
+            padding: 10px 20px;
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+
+        .word-item:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .word-item.selected {
+            background: #2c3e50;
+            border-color: #2c3e50;
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* 詳細解釋顯示 */
+        #word-detail {
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            background: #eef2f3;
+            display: none;
+            animation: fadeIn 0.5s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .detail-title { font-size: 1.4rem; color: #2c3e50; margin-bottom: 10px; display: block; }
+        .detail-def { color: #555; margin-bottom: 10px; }
+        .detail-example { color: #777; font-size: 0.95rem; border-left: 3px solid #ccc; padding-left: 10px; }
+
+        /* 控制按鈕 */
+        .controls {
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 1.1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin: 0 10px;
+        }
+
+        .btn-check { background-color: var(--success-color); color: white; }
+        .btn-reset { background-color: #6c757d; color: white; }
+        button:hover { opacity: 0.9; }
+
+        /* 答案狀態 */
+        .correct { color: var(--success-color) !important; border-bottom-color: var(--success-color); }
+        .wrong { color: var(--error-color) !important; border-bottom-color: var(--error-color); }
+
+        footer {
+            margin-top: 40px;
+            font-size: 0.9rem;
+            color: #95a5a6;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>《那匹馬與仁慈的心》</h1>
+        <p class="subtitle">學習溫婉的力量，體會溝通的藝術</p>
+    </header>
+
+    <div class="story-content" id="story">
+        很久以前，有一位性情剛烈的國王，因為心愛的駿馬病逝，心中燃起了熊熊的<span class="blank" data-answer="怒氣">（點擊填入）</span>。
+        他在繁忙的<span class="blank" data-answer="朝廷">（點擊填入）</span>上，不顧禮儀地當眾對著養馬的大臣咆哮，甚至決定要處死這位大臣。
+        在場的官員們皆認為這項處罰極為<span class="blank" data-answer="不妥">（點擊填入）</span>，畢竟馬匹病逝乃是天意，並非人為過失。
+        
+        然而，國王正在氣頭上，沒人敢隨便上前<span class="blank" data-answer="進諫">（點擊填入）</span>。
+        百官們嚇得噤若寒蟬，雙唇<span class="blank" data-answer="緊閉">（點擊填入）</span>，只是私下<span class="blank" data-answer="面面相覷">（點擊填入）</span>，誰也不願當第一個發言的人。
+        
+        此時，一位智慧的老臣走了出來。他深知一個國家若要長治久安，必須施行<span class="blank" data-answer="仁政">（點擊填入）</span>，而非依賴威權。
+        他看著被國王大聲<span class="blank" data-answer="喝斥">（點擊填入）</span>而渾身顫抖的養馬人，心想若真的處死了他，不僅是國王的損失，更會讓國家在鄰國面前<span class="blank" data-answer="蒙羞">（點擊填入）</span>。
+        老臣明白，國王現在是被憤怒遮蔽了雙眼，心中一時<span class="blank" data-answer="不懂">（點擊填入）</span>生命消逝的無可奈何。
+        
+        老臣沒有板起臉孔說教，而是用最<span class="blank" data-answer="委婉">（點擊填入）</span>的語氣，講述了一個關於失去與包容的故事。
+        在他的巧妙<span class="blank" data-answer="勸諫">（點擊填入）</span>下，國王的臉色逐漸平和，終於意識到自己的衝動。
+        這場風暴，最終在智慧與溫柔中悄然化解。
+    </div>
+
+    <div class="word-bank" id="word-bank">
+        <!-- 詞語由 JS 動態生成 -->
+    </div>
+
+    <div id="word-detail">
+        <strong class="detail-title" id="detail-word">詞語名稱</strong>
+        <p class="detail-def" id="detail-def">解釋內容</p>
+        <p class="detail-example" id="detail-example">例句內容</p>
+    </div>
+
+    <div class="controls">
+        <button class="btn-check" onclick="checkAnswers()">核對答案</button>
+        <button class="btn-reset" onclick="resetGame()">重新練習</button>
+    </div>
+
+    <footer>
+        © 詞語故事及互動式自學網 · 讓文字溫潤心靈
+    </footer>
+</div>
+
+<script>
+    const vocabulary = [
+        { word: "怒氣", def: "憤怒的情緒。", ex: "經過眾人的調解，他們終於平息怒氣，不再吵架了。" },
+        { word: "朝廷", def: "⑴君主辦事聽政的地方。⑵借指君主時代的政府。", ex: "皇帝在朝廷接見各國前來進貢的使者。" },
+        { word: "不妥", def: "不恰當、不宜。", ex: "他思前想後，總覺得這個計畫有所不妥。" },
+        { word: "進諫", def: "以直言進行規勸。多用於下對上。", ex: "在晏子的進諫下，主公終於決定不出兵了。" },
+        { word: "緊閉", def: "緊密的閉合。", ex: "颱風來襲時應緊閉門窗，以策安全。" },
+        { word: "面面相覷", def: "互相對視而不知所措，形容驚懼或詫異的樣子。", ex: "聽到這個不幸的消息，大家都面面相覷，悄然無語。" },
+        { word: "仁政", def: "仁德的政治。", ex: "執政者唯有施行仁政，才能使國家太平、人民安樂。" },
+        { word: "喝斥", def: "大聲責罵。", ex: "小孩子做錯事時要善加引導，而不要只是一味的喝斥。" },
+        { word: "蒙羞", def: "遭受羞辱。", ex: "他若繼續為所欲為，只是危害社會，讓家人蒙羞而已。" },
+        { word: "不懂", def: "不明白、不了解。", ex: "你若有不懂的地方，可以向其他人請教。" },
+        { word: "委婉", def: "婉轉曲折。", ex: "委婉的勸解勝過嚴厲的苛責。" },
+        { word: "勸諫", def: "規勸諫過。", ex: "在大家的勸諫下，他終於打消退學的念頭。" }
+    ];
+
+    let selectedWord = null;
+
+    // 打亂陣列
+    function shuffle(array) {
+        return array.sort(() => Math.random() - 0.5);
+    }
+
+    // 初始化詞庫
+    function initWordBank() {
+        const bank = document.getElementById('word-bank');
+        bank.innerHTML = '';
+        const shuffled = shuffle([...vocabulary]);
+        
+        shuffled.forEach(item => {
+            const div = document.createElement('div');
+            div.className = 'word-item';
+            div.textContent = item.word;
+            div.onclick = () => selectWord(div, item);
+            bank.appendChild(div);
+        });
+    }
+
+    // 選擇詞語
+    function selectWord(element, data) {
+        // 移除其他選中狀態
+        document.querySelectorAll('.word-item').forEach(el => el.classList.remove('selected'));
+        
+        // 設定選中
+        element.classList.add('selected');
+        selectedWord = data.word;
+
+        // 顯示細節
+        const detail = document.getElementById('word-detail');
+        document.getElementById('detail-word').textContent = data.word;
+        document.getElementById('detail-def').textContent = "【解釋】" + data.def;
+        document.getElementById('detail-example').textContent = "【例句】" + data.ex;
+        detail.style.display = 'block';
+    }
+
+    // 填入空格
+    document.querySelectorAll('.blank').forEach(blank => {
+        blank.onclick = () => {
+            if (selectedWord) {
+                blank.textContent = selectedWord;
+                blank.classList.remove('correct', 'wrong');
+            } else {
+                alert("請先從下方的詞庫點選一個詞語喔！");
+            }
+        };
+    });
+
+    // 核對答案
+    function checkAnswers() {
+        let allFilled = true;
+        document.querySelectorAll('.blank').forEach(blank => {
+            if (blank.textContent === "（點擊填入）") {
+                allFilled = false;
+            }
+        });
+
+        if (!allFilled) {
+            alert("還有空格沒填完喔，加油！");
+            return;
+        }
+
+        document.querySelectorAll('.blank').forEach(blank => {
+            const answer = blank.getAttribute('data-answer');
+            if (blank.textContent === answer) {
+                blank.classList.add('correct');
+                blank.classList.remove('wrong');
+            } else {
+                blank.classList.add('wrong');
+                blank.classList.remove('correct');
+            }
+        });
+    }
+
+    // 重置遊戲
+    function resetGame() {
+        document.querySelectorAll('.blank').forEach(blank => {
+            blank.textContent = "（點擊填入）";
+            blank.classList.remove('correct', 'wrong');
+        });
+        document.querySelectorAll('.word-item').forEach(el => el.classList.remove('selected'));
+        selectedWord = null;
+        document.getElementById('word-detail').style.display = 'none';
+        initWordBank();
+    }
+
+    // 啟動
+    window.onload = initWordBank;
+</script>
+
+</body>
+</html>
